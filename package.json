@@ -1,0 +1,23 @@
+{
+  "name": "yandex-market-referral-parser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Parser for collecting Yandex Market referral product cards.",
+  "scripts": {
+    "login": "node src/login.js",
+    "scrape": "node src/cli.js",
+    "scrape:electronics": "node src/cli.js --url \"https://market.yandex.ru/page/referral_products?tabId=CONSUMER_ELECTRONICS&generalContext=t%3DcprPage%3Bcpk%3Dreferral_products%3B&how=explicit_order&rs=eJwzkj7B-Kyb5wRj43HWE4zPQazPZ1g_MbJwMEgwAACxUwqV\" --category electronics --limit 100 --output products.json --allOutput products_all.json --csvOutput products.csv --waitForLogin false --headless false",
+    "scrape:electronics:1000": "node src/cli.js --url \"https://market.yandex.ru/page/referral_products?tabId=CONSUMER_ELECTRONICS&generalContext=t%3DcprPage%3Bcpk%3Dreferral_products%3B&how=explicit_order&rs=eJwzkj7B-Kyb5wRj43HWE4zPQazPZ1g_MbJwMEgwAACxUwqV\" --category electronics --limit 1000 --output products.json --allOutput products_all.json --csvOutput products.csv --waitForLogin false --headless false",
+    "check": "node src/check-products.js --input products_all.json",
+    "generate": "node src/generate-posts.js --input products.json --output posts.json",
+    "post:telegram": "node src/posting/telegram.js --input posts.json",
+    "build": "node --check src/cli.js && node --check src/login.js && node --check src/scraper/yandexMarket.js && node --check src/generate-posts.js && node --check src/check-products.js && node --check src/posting/telegram.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.52.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
